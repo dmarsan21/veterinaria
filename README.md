@@ -1,43 +1,57 @@
-# Astro Starter Kit: Minimal
+# VetCare | Landing Page Premium para Veterinaria
 
-```sh
-pnpm create astro@latest -- --template minimal
+![VetCare Preview](src/assets/images/mascot_linux_pure.png)
+
+VetCare es una landing page de alto impacto diseñada para clínicas veterinarias modernas que buscan una estética **Premium**, limpia y profesional. Este proyecto ha sido optimizado para la conversión, con un enfoque en la jerarquía visual, animaciones fluidas y una experiencia de usuario excepcional.
+
+## 🚀 Tecnologías Utilizadas
+
+Este proyecto utiliza las últimas tecnologías del ecosistema web para garantizar el mejor rendimiento (Core Web Vitals):
+
+- **[Astro 6.0+](https://astro.build/)**: Framework web para la velocidad, centrado en islas de interactividad y generación estática.
+- **[Tailwind CSS 4.0](https://tailwindcss.com/)**: Motor de estilos de última generación para una interfaz moderna y ultra-rápida.
+- **Sharp**: Optimización avanzada de imágenes para tiempos de carga instantáneos.
+- **Astro Assets**: Gestión eficiente de recursos multimedia con redimensionamiento automático.
+
+## ✨ Características Principales
+
+- **Diseño Responsivo Total**: Adaptado perfectamente a móviles, tablets y ordenadores de escritorio.
+- **Mascota Premium**: Integración de ilustración digital 2.5D optimizada para la marca.
+- **Galería Profesional**: Catálogo de pacientes reales con mini-animaciones interactivas.
+- **Sección de Testimonios**: Prueba social alineada y visualmente coherente.
+- **Optimización SEO**: Estructura semántica HTML5 y meta-etiquetas listas para buscadores.
+- **Botón de WhatsApp Persistente**: Canal directo de comunicación para agendar citas.
+
+## 🛠️ Instalación y Configuración
+
+Sigue estos pasos para ejecutar el proyecto localmente:
+
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/tu-usuario/veterinaria.git
+cd veterinaria
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+### 2. Instalar dependencias
+Se recomienda el uso de **pnpm** para una gestión de paquetes más rápida:
+```bash
+pnpm install
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### 3. Iniciar el servidor de desarrollo
+```bash
+pnpm run dev
+```
+La aplicación estará disponible en `http://localhost:4321/`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## 🏗️ Construcción para Producción
 
-Any static assets, like images, can be placed in the `public/` directory.
+Para generar el sitio estático optimizado para despliegue (Vercel, Netlify, cPanel, etc.):
+```bash
+pnpm run build
+```
 
-## 🧞 Commands
+---
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+**Diseñado por [DEVMARSAN](https://daviddevmx.com/)**  
+**Hospedado por [Rock Hosting Plus](https://rockhostingplus.com/)**

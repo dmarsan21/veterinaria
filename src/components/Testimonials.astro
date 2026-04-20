@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import clientLaura from "../assets/images/client-laura.png";
+import clientCarlos from "../assets/images/client-carlos.png";
+import clientElena from "../assets/images/client-elena.png";
+
+const testimonials = [
+  {
+    name: "Laura Martínez",
+    pet: "Dueña de Max (Golden Retriever)",
+    text: "La atención es increíble. Max siempre entra moviendo la cola y sale impecable. El equipo es súper profesional y cariñoso.",
+    avatar: clientLaura,
+  },
+  {
+    name: "Carlos Ruiz",
+    pet: "Dueño de Luna (Gato)",
+    text: "Buscaba una veterinaria donde realmente se preocuparan por los animales y aquí la encontré. Las instalaciones son de primera.",
+    avatar: clientCarlos,
+  },
+  {
+    name: "Elena Gómez",
+    pet: "Dueña de Toby (Bulldog)",
+    text: "Excelente servicio de urgencias. Atendieron a Toby a medianoche con mucha paciencia y profesionalismo. Muy recomendados.",
+    avatar: clientElena,
+  },
+];
+---
+
+<section id="testimonios" class="bg-white">
+  <div class="container space-y-10">
+    <div class="max-w-3xl mx-auto text-center space-y-4">
+      <h2 class="text-3xl md:text-5xl">
+        Lo que dicen <span class="text-primary italic">nuestros clientes</span>
+      </h2>
+      <p class="text-gray-600 text-lg">
+        La tranquilidad de los dueños es nuestra prioridad.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 items-stretch">
+      {
+        testimonials.map((t) => (
+          <div class="group px-10 py-12 bg-primary-light/10 rounded-3xl border border-transparent hover:border-[#2DD4BF]/20 hover:bg-white hover:shadow-2xl hover:shadow-[#2DD4BF]/5 transition-all duration-500 flex flex-col h-full relative cursor-default">
+            <div class="absolute top-6 left-6 w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary text-3xl font-serif group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500">
+              “
+            </div>
+            <p class="text-gray-700 italic leading-relaxed pt-4 mb-8">
+              "{t.text}"
+            </p>
+            <div class="flex items-center gap-4 mt-auto">
+              <Image
+                src={t.avatar}
+                alt={t.name}
+                class="w-12 h-12 rounded-full border-2 border-primary/20 object-cover"
+              />
+              <div>
+                <h4 class="text-sm font-bold text-gray-900">{t.name}</h4>
+                <p class="text-xs text-primary font-semibold">{t.pet}</p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

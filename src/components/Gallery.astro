@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import patientGolden from '../assets/images/patient-golden-grooming.png';
+import patientCat from '../assets/images/patient-cat-exam.png';
+import patientFrenchie from '../assets/images/patient-frenchie.png';
+import patientBeagle from '../assets/images/patient-beagle-vet.png';
+import patientGrooming from '../assets/images/patient-grooming-style.png';
+
+const images = [
+  { src: patientGolden, alt: "Golden Retriever en peluquería profesional", class: "col-span-2 row-span-2" },
+  { src: patientCat, alt: "Gatito en examen preventivo", class: "col-span-1 row-span-1" },
+  { src: patientFrenchie, alt: "Bulldog en consulta", class: "col-span-1 row-span-1" },
+  { src: patientBeagle, alt: "Beagle en chequeo médico", class: "col-span-1 row-span-1" },
+  { src: patientGrooming, alt: "Pequeño Shih Tzu en peluquería", class: "col-span-1 row-span-1" }
+];
+---
+
+<section id="pacientes" class="bg-primary-light/30">
+  <div class="container space-y-10">
+    <div class="max-w-3xl mx-auto text-center space-y-2">
+      <h2 class="text-3xl md:text-5xl">Galería de <span class="text-primary italic">Pacientes Felices</span></h2>
+      <p class="text-gray-600 text-lg">Ellos ya confían en nosotros. Sus sonrisas son nuestra mejor recompensa.</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[250px]">
+      {images.map((img, index) => (
+        <div class={`relative overflow-hidden rounded-3xl group cursor-pointer ${img.class}`}>
+          {typeof img.src === 'string' ? (
+             <img 
+               src={img.src} 
+               alt={img.alt} 
+               class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110" 
+             />
+          ) : (
+             <Image 
+               src={img.src} 
+               alt={img.alt} 
+               class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+             />
+          )}
+
+          {/* Overlay Animado con Leyenda */}
+          <div class="absolute inset-0 bg-gradient-to-t from-[#2DD4BF]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <span class="text-white/80 text-[10px] font-bold uppercase tracking-widest mb-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+              Paciente VetCare
+            </span>
+            <p class="text-white font-bold text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+              {img.alt}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
